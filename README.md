@@ -13,6 +13,7 @@ A RESTful API for managing tasks in a collaborative To-Do List application. This
 
 ## Project Structure
 
+```text
 wk7todoapi/
 ├── config/
 │   └── db.js
@@ -40,18 +41,22 @@ wk7todoapi/
 ```bash
 git clone YOUR_GITHUB_REPOSITORY_URL
 cd wk7todoapi
-
+```
 
 ### 2. Install Dependencies
 
+```bash
 npm install
+```
 
 ### 3. Configure Environment Variables
 
 Create a `.env` file in the root directory and add:
 
+```env
 PORT=5000
 MONGO_URI=your_mongodb_connection_string
+```
 
 Replace the MongoDB connection string with your own database URI.
 
@@ -59,15 +64,21 @@ Replace the MongoDB connection string with your own database URI.
 
 For normal execution:
 
+```bash
 npm start
+```
 
 For development with automatic restarting:
 
+```bash
 npm run dev
+```
 
 The server will run at:
 
+```text
 http://localhost:5000
+```
 
 ## API Endpoints
 
@@ -87,8 +98,10 @@ All endpoints use the base URL:
 
 Tasks can be filtered by completion status:
 
+```text
 GET /api/tasks?completed=true
 GET /api/tasks?completed=false
+```
 
 ## Example Request Body
 
@@ -101,6 +114,7 @@ The following JSON payload can be used to create a new task or update an existin
   "isCompleted": false,
   "dueDate": "2026-12-20"
 }
+```
 
 ## Task Data Model
 
@@ -136,4 +150,17 @@ The API can be tested using:
 
 All five CRUD operations should be tested to verify that the endpoints work correctly and that task data is stored persistently in MongoDB.
 
+## Security
 
+- Environment variables are stored in `.env`.
+- The `.env` file is excluded from Git using `.gitignore`.
+- A `.env.example` file provides the required environment variable structure without exposing credentials.
+- Global error-handling middleware manages unexpected application errors.
+
+## Author
+
+**Aarohi Bhattarai**
+
+Week 7 Practical Assignment
+
+Collaborative To-Do List REST API
